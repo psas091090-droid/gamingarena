@@ -526,11 +526,10 @@ act(id,m){
   if(m.a==='accept'&&lastEmpty){this.win(g.last.id);return}
   if(m.a==='pass'){
     if(!g.last||lastEmpty)return;
-    g.passes++;g.note=nameOf(id)+' ne pass kiya';
-    if(g.passes>=g.order.length-1){
-      g.disc+=HG.pile.length;g.note='Sabne pass kiya! '+HG.pile.length+' cards game se bahar 🗑️ — '+nameOf(g.last.id)+' ab naya number chunega';
-      g.turn=g.order.indexOf(g.last.id);HG.pile=[];HG.last=null;g.pile=0;g.last=null;g.rank=null;g.rev=null;g.passes=0;g.revId++;
-    }else g.turn=(g.turn+1)%g.order.length;
+    if(id===g.last.id){
+      g.disc+=HG.pile.length;g.note=nameOf(id)+' ne bhi pass kiya! '+HG.pile.length+' cards game se bahar 🗑️ — naya number '+nameOf(id)+' chunega';
+      HG.pile=[];HG.last=null;g.pile=0;g.last=null;g.rank=null;g.rev=null;g.passes=0;g.revId++;
+    }else{g.passes++;g.note=nameOf(id)+' ne pass kiya';g.turn=(g.turn+1)%g.order.length}
     return;
   }
   if(m.a==='play'){
@@ -541,7 +540,7 @@ act(id,m){
     S.priv[id].hand=hand.filter(c=>!cs.includes(c));g.counts[id]=S.priv[id].hand.length;
     HG.pile.push(...cs);HG.last={id,cards:cs};g.pile=HG.pile.length;g.passes=0;g.note='';g.last={id,n:cs.length,rank};g.rank=rank;g.rev=null;g.playNo++;
     g.turn=(g.turn+1)%g.order.length;
-  }else if(m.a==='show'&&g.last){
+  }else if(m.a==='show'&&g.last&&g.last.id!==id){
     const L=g.last,ok=HG.last.cards.every(c=>isJoker(c)||crank(c)===L.rank),liar=L.id,loser=ok?id:liar,starter=ok?liar:id;
     S.priv[loser].hand=sortHand([...S.priv[loser].hand,...HG.pile]);g.counts[loser]=S.priv[loser].hand.length;
     g.passes=0;g.note='';g.revId++;g.rev={cards:HG.last.cards,rank:L.rank,liar,caller:id,ok,loser};HG.pile=[];HG.last=null;g.pile=0;g.last=null;g.rank=null;
@@ -588,7 +587,8 @@ view(){
       }else h+=` — number: <b style="font-size:22px;color:#ffe566">${RK[g.rank]}</b>`;
       if(g.last&&lastEmpty)h+=`<button class="btn green" onclick="act({a:'accept'})">✅ Maan liya (wo jeet jaayega)</button>`;
       if(g.last&&!lastEmpty)h+=`<button class="btn" onclick="act({a:'pass'})">⏭️ Pass</button>`;
-      if(g.last)h+=`<button class="btn red" onclick="act({a:'show'})">🤥 SHOW!</button>`;
+      if(g.last&&g.last.id!==me.id)h+=`<button class="btn red" onclick="act({a:'show'})">🤥 SHOW!</button>`;
+      if(g.last&&g.last.id===me.id)h+=`<div class="muted">Sabne pass kiya. Pass karo (pile bahar) ya same number ke aur cards daalo.</div>`;
       h+='</div>';
     }else h+=`<div class="wait">⏳ ${esc(nameOf(cur))} ki baari</div>`;
   }
