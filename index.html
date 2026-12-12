@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<title>Dost Games</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1f63,#0b1020 60%);color:#eef0ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 60px}
+h1{margin:6px 0 2px;font-size:28px}h3{margin:14px 0 8px}
+.hero{text-align:center;padding:26px 0 10px}.logo{font-size:56px}
+.hero p{color:#aab;margin:0}
+.card{background:#151b34;border:1px solid #262e57;border-radius:16px;padding:14px;margin:12px 0}
+label{font-size:13px;color:#aab;display:block;margin-bottom:4px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #333c6b;background:#0e1329;color:#fff;font-size:16px;margin-bottom:10px;outline:none}
+input:focus{border-color:#f5c542}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;background:#2b3470;color:#fff;font-size:16px;font-weight:600;margin:8px 0;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(135deg,#f5c542,#e59a1a);color:#2a1a00}
+.btn.red{background:#c0392b}.btn.green{background:#1e9e5a}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin:4px 4px 4px 0}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.on{outline:3px solid #f5c542}
+.or{text-align:center;color:#778;margin:4px 0}
+.mode{font-size:13px;color:#aab;text-align:center;margin-top:10px}.mode a{color:#f5c542;cursor:pointer;margin-left:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rc{background:#2b3470;padding:8px 12px;border-radius:20px;font-size:14px;cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pill{background:#1f2750;border:1px solid #333c6b;border-radius:20px;padding:5px 11px;font-size:13px}.pill.off{opacity:.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gcard{background:#151b34;border:1px solid #262e57;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer}
+.gcard:active{transform:scale(.97)}.gcard .ic{font-size:34px}.gcard b{display:block;margin:4px 0}
+.gcard small{color:#99a;font-size:12px;display:block}
+.gcard.dis{opacity:.55;cursor:default}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222a52}
+.row:last-child{border:0}
+.chip{display:inline-block;background:#1f2750;border-radius:10px;padding:6px 10px;margin:3px 3px 3px 0;font-size:14px}
+.muted{color:#99a;font-size:13px}.wait{text-align:center;color:#bbc;padding:10px}
+.secret{background:linear-gradient(135deg,#3a2a7a,#1f2750);border:2px dashed #f5c542;border-radius:16px;padding:20px;text-align:center;font-size:18px;margin:10px 0;cursor:pointer}
+.big{font-size:56px;font-weight:800;text-align:center;color:#f5c542;line-height:1.1}
+.timer{float:right;background:#2b3470;border-radius:12px;padding:3px 10px;font-weight:700}
+.hint{font-family:monospace;font-size:26px;letter-spacing:3px;text-align:center;margin:6px 0;word-break:break-word}
+canvas{width:100%;aspect-ratio:4/3;background:#fff;border-radius:12px;touch-action:none;display:block}
+.dot{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid #fff3;margin:3px;cursor:pointer;vertical-align:middle}
+.dot.on{border-color:#f5c542}
+.log{font-size:14px;max-height:130px;overflow:auto;margin-top:8px}
+.log div{padding:2px 0}.good{color:#5fe39a}.bad{color:#ff7b7b}
+.hand{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pc{width:46px;height:64px;background:#fff;color:#111;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:17px;cursor:pointer;border:3px solid transparent}
+.pc small{font-size:16px}.pc.red{color:#d62828}.pc.sel{transform:translateY(-10px);border-color:#f5c542}
+.pc.mini{width:36px;height:50px;font-size:14px;cursor:default}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #333c6b;background:#1b2250;color:#fff;font-size:16px}
+.opt.ok{background:#1e9e5a}.opt.no{background:#8b2b2b}
+.buzz{width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff6b6b,#b11226);color:#fff;font-size:26px;font-weight:800;display:block;margin:14px auto;box-shadow:0 8px 0 #6d0b18}
+.buzz:active{transform:translateY(5px);box-shadow:0 3px 0 #6d0b18}.buzz[disabled]{opacity:.35}
+table.tk{border-collapse:collapse;width:100%;margin:8px 0}
+.tk td{border:1px solid #3a4580;height:40px;text-align:center;font-weight:700;font-size:17px;width:11.1%}
+.tk td.e{background:#0e1329}.tk td.n{background:#fdf3d0;color:#222}.tk td.c{background:#1e9e5a;color:#fff}
+.nb{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin:8px 0}
+.nb span{font-size:10px;text-align:center;padding:3px 0;background:#1b2250;border-radius:4px;color:#778}.nb span.c{background:#f5c542;color:#222;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;border:1px solid #f5c542;padding:10px 16px;border-radius:12px;z-index:9;max-width:90%;text-align:center}
+.link{background:none;border:0;color:#99a;text-decoration:underline;margin:14px auto;display:block;font-size:14px}
+.heart{letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ helpers ============ */
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const CFG={url:localStorage.sbUrl||'',key:localStorage.sbKey||''};
+const me={id:sessionStorage.uid||(sessionStorage.uid=Math.random().toString(36).slice(2,9)),name:localStorage.name||''};
+let S=null,HG={},H={seen:{}},net=null,isHost=false,skew=0,ui={},joinTO=null,timersOn=false;
+const nameOf=id=>{const p=S&&S.players.find(p=>p.id===id);return p?p.name:'?'};
+const addScore=(id,n)=>{S.scores[id]=(S.scores[id]||0)+n};
+const liveIds=()=>S.players.filter(p=>p.on).map(p=>p.id);
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ============ transport ============ */
+function loadSb(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=res;s.onerror=()=>rej(new Error('Supabase library load nahi hui'));document.head.appendChild(s)})}
+async function connect(room,onmsg){
+  if(CFG.url&&CFG.key){
+    await loadSb();
+    const sb=window.supabase.createClient(CFG.url,CFG.key);
+    const ch=sb.channel('dg-'+room,{config:{broadcast:{self:false}}});
+    ch.on('broadcast',{event:'m'},({payload})=>onmsg(payload));
+    await new Promise((res,rej)=>{ch.subscribe(st=>{if(st==='SUBSCRIBED')res();else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')rej(new Error('Realtime '+st))})});
+    return{send:p=>ch.send({type:'broadcast',event:'m',payload:p}),close:()=>sb.removeChannel(ch)};
+  }
+  const bc=new BroadcastChannel('dg-'+room);bc.onmessage=e=>onmsg(e.data);
+  return{send:p=>bc.postMessage(p),close:()=>bc.close()};
+}
+
+/* ============ room core ============ */
+function commit(){S.ts=Date.now();net.send({t:'S',S});render()}
+function genCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=a[rnd(a.length)];return s}
+async function createRoom(){
+  const name=$('#nm').value.trim();if(!name)return toast('Pehle apna naam likho');
+  me.name=name;localStorage.name=name;const code=genCode();
+  try{net=await connect(code,onmsg)}catch(e){return toast('Connect nahi hua: '+e.message)}
+  isHost=true;skew=0;H.seen={};HG={};
+  S={room:code,hostId:me.id,players:[{id:me.id,name,on:true}],scores:{},game:null,g:null,priv:{},ts:0};
+  commit();startTimers();
+}
+async function joinRoom(auto){
+  const name=auto?me.name:$('#nm').value.trim();const code=(auto?sessionStorage.room:$('#rc').value).trim().toUpperCase();
+  if(!name)return toast('Pehle apna naam likho');if(code.length!==4)return toast('4 letter ka room code daalo');
+  me.name=name;localStorage.name=name;toast('Connecting...');
+  try{net=await connect(code,onmsg)}catch(e){return toast('Connect nahi hua: '+e.message)}
+  isHost=false;sessionStorage.room=code;const j={t:'join',id:me.id,name};
+  net.send(j);setTimeout(()=>{if(!S&&net)net.send(j)},2000);startTimers();
+  clearTimeout(joinTO);joinTO=setTimeout(()=>{if(!S){net&&net.close();net=null;sessionStorage.removeItem('room');toast('Room nahi mila ya host offline hai');render()}},6000);
+}
+function leave(){if(net)net.close();net=null;S=null;isHost=false;sessionStorage.removeItem('room');history.replaceState(null,'',location.pathname);render()}
+function onmsg(m){
+  if(!m)return;
+  if(m.t==='d'){drawRecv(m);return}
+  if(isHost){
+    if(m.t==='join'){
+      H.seen[m.id]=Date.now();let p=S.players.find(p=>p.id===m.id);
+      if(p){p.name=String(m.name).slice(0,14);p.on=true}else if(S.players.length<8)S.players.push({id:m.id,name:String(m.name).slice(0,14),on:true});
+      commit();
+    }else if(m.t==='act'){if(S.game&&G[S.game]){G[S.game].act(m.id,m);commit()}}
+    else if(m.t==='ping'){H.seen[m.id]=Date.now();const p=S.players.find(p=>p.id===m.id);if(p&&!p.on){p.on=true;commit()}}
+  }else if(m.t==='S'){
+    clearTimeout(joinTO);S=m.S;skew=Date.now()-S.ts;render();
+  }
+}
+function act(o){
+  const m={t:'act',id:me.id,...o};
+  if(isHost){if(S.game){G[S.game].act(me.id,m);commit()}}else net&&net.send(m);
+}
+function startGame(k){
+  if(!isHost)return;const ids=liveIds(),g=G[k];
+  if(ids.length<g.min)return toast(g.name+' ke liye kam se kam '+g.min+' players chahiye');
+  if(ids.length>g.max)return toast(g.name+' me max '+g.max+' players');
+  HG={};S.game=k;S.priv={};g.start(ids);S.g.ids=ids;ui={};commit();
+}
+function endGame(){if(!isHost)return;S.game=null;S.g=null;S.priv={};HG={};ui={};commit()}
+function startTimers(){
+  if(timersOn)return;timersOn=true;
+  setInterval(()=>{ // countdown display
+    document.querySelectorAll('[data-end]').forEach(el=>{el.textContent=Math.max(0,Math.ceil((+el.dataset.end-(Date.now()-skew))/1000))});
+  },250);
+  setInterval(()=>{if(isHost&&S&&S.game&&G[S.game].tick&&G[S.game].tick())commit()},500);
+  setInterval(()=>{ // heartbeat
+    if(!S||!net)return;
+    if(!isHost){net.send({t:'ping',id:me.id});return}
+    let ch=false;const now=Date.now();
+    S.players.forEach(p=>{const on=p.id===me.id||now-(H.seen[p.id]||0)<16000;if(on!==p.on){p.on=on;ch=true}});
+    if(ch)commit();
+  },5000);
+}
+function shareRoom(){
+  const link=location.origin+location.pathname+'#'+S.room;
+  window.open('https://wa.me/?text='+encodeURIComponent('Aao game khelte hain! 🎲\nRoom code: '+S.room+'\n'+link),'_blank');
+}
+function saveCfg(){localStorage.sbUrl=$('#su').value.trim();localStorage.sbKey=$('#sk').value.trim();location.reload()}
+function showCfg(){$('#cfg').innerHTML=`<div class="card"><label>Supabase Project URL</label><input id="su" value="${esc(CFG.url)}" placeholder="https://xxxx.supabase.co"><label>Anon (public) key</label><input id="sk" value="${esc(CFG.key)}" placeholder="eyJ..."><button class="btn gold" onclick="saveCfg()">Save</button><div class="muted">Koi table nahi chahiye, sirf Realtime Broadcast use hota hai. Khali chhodo to Local demo mode.</div></div>`}
+
+/* ============ shared views ============ */
+const pills=()=>`<div class="pills">${S.players.map(p=>`<span class="pill ${p.on?'':'off'}">${p.id===S.hostId?'👑 ':''}${esc(p.name)}${p.id===me.id?' (tum)':''}</span>`).join('')}</div>`;
+const board=()=>`<div class="card"><b>🏆 Scoreboard</b>${S.players.slice().sort((a,b)=>(S.scores[b.id]||0)-(S.scores[a.id]||0)).map(p=>`<div class="row"><span>${esc(p.name)}</span><b>${S.scores[p.id]||0}</b></div>`).join('')}</div>`;
+const timer=end=>`<span class="timer"><span data-end="${end}">0</span>s</span>`;
+const sendT=(a,id)=>{const e=document.getElementById(id);if(!e||!e.value.trim())return;act({a,text:e.value});e.value=''};
+const inputRow=(id,a,ph,btn)=>`<input id="${id}" maxlength="30" placeholder="${ph}" autocomplete="off" onkeydown="if(event.key==='Enter')sendT('${a}','${id}')"><button class="btn gold" onclick="sendT('${a}','${id}')">${btn}</button>`;
+const nextBtn=(a,label)=>isHost?`<button class="btn green" onclick="act({a:'${a}'})">${label}</button>`:'<div class="wait">Host agla step lega...</div>';
+
+function homeView(){
+  const online=CFG.url&&CFG.key;
+  return `<div class="hero"><div class="logo">🎲</div><h1>Dost Games</h1><p>6 games, ek hi page. 5 dost = full mazaa!</p></div>
+  <div class="card"><label>Tumhara naam</label><input id="nm" maxlength="14" value="${esc(me.name)}" placeholder="e.g. Pawan">
+  <button class="btn gold" onclick="createRoom()">➕ Naya Room Banao</button><div class="or">— ya —</div>
+  <input id="rc" maxlength="4" placeholder="ROOM CODE" value="${esc(location.hash.slice(1,5).toUpperCase())}" style="text-transform:uppercase;text-align:center;letter-spacing:6px">
+  <button class="btn" onclick="joinRoom()">🚪 Room Join Karo</button></div>
+  <div class="mode">${online?'🟢 Online mode (Supabase)':'🟡 Local demo mode (same browser ke tabs). Dosto ke saath khelne ke liye setup karo'}<a onclick="showCfg()">⚙ Setup</a></div><div id="cfg"></div>`;
+}
+function roomView(){
+  let h=`<div class="top"><b>🎲 Dost Games</b><div class="rc" onclick="shareRoom()">Room <b>${S.room}</b> 📤</div></div>${pills()}`;
+  if(!S.game){
+    h+=`<h3>Game chuno ${isHost?'':'<span class="muted">(host chunega)</span>'}</h3><div class="grid2">`+Object.entries(G).map(([k,g])=>`<div class="gcard ${isHost?'':'dis'}" ${isHost?`onclick="startGame('${k}')"`:''}><div class="ic">${g.icon}</div><b>${g.name}</b><small>${g.desc}</small><small>👥 ${g.min}-${g.max}</small></div>`).join('')+'</div>';
+  }else{
+    const g=G[S.game];
+    h+=`<div class="top"><h3 style="margin:8px 0">${g.icon} ${g.name}</h3>${isHost?'<button class="btn sm red" onclick="endGame()">⬅ Lobby</button>':''}</div>`;
+    if(!S.g.ids.includes(me.id))h+='<div class="card wait">Ye game chal raha hai. Agle game me tum shamil ho jaoge. ⏳</div>';
+    else{try{h+=g.view()}catch(e){h+='<div class="card bad">View error: '+esc(e.message)+'</div>'}}
+  }
+  return h+board()+`<button class="link" onclick="leave()">Room chhodo</button>`;
+}
+function render(){
+  const a=document.activeElement,keep=a&&a.id&&a.tagName==='INPUT'?{id:a.id,v:a.value,s:a.selectionStart}:null;
+  $('#app').innerHTML=S?roomView():homeView();
+  if(keep){const e=document.getElementById(keep.id);if(e){e.value=keep.v;e.focus();try{e.setSelectionRange(keep.s,keep.s)}catch(x){}}}
+  const h=$('#cvhost');if(h)h.appendChild(CV);
+  fx();
+}
+function fx(){
+  if(!S)return;
+  if(S.game==='drw'&&S.g.turnKey!==ui.dk){ui.dk=S.g.turnKey;clearCanvas()}
+  if(S.game!=='drw')ui.dk=null;
+  if(S.game==='tmb'&&S.g.called.length!==ui.sp){ui.sp=S.g.called.length;if(S.g.last)try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(String(S.g.last)))}catch(e){}}
+  if(S.game!=='tmb')ui.sp=undefined;
+}
+
+/* ============ drawing canvas (persistent) ============ */
+const CV=document.createElement('canvas');CV.width=400;CV.height=300;const CTX=CV.getContext('2d');
+function clearCanvas(){CTX.fillStyle='#fff';CTX.fillRect(0,0,400,300)}clearCanvas();
+function seg(pts,c,w){
+  const x=CTX;x.strokeStyle=c;x.fillStyle=c;x.lineWidth=w;x.lineCap=x.lineJoin='round';
+  const P=pts.map(p=>[p[0]*CV.width,p[1]*CV.height]);
+  if(P.length===1){x.beginPath();x.arc(P[0][0],P[0][1],w/2,0,7);x.fill();return}
+  x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();
+}
+function drawRecv(m){if(m.k==='s')seg(m.pts,m.c,m.w);else if(m.k==='c')clearCanvas()}
+const pen={c:'#111111',w:4,down:false,buf:[],last:null,n:0,tm:null};
+const canDraw=()=>S&&S.game==='drw'&&S.g.phase==='draw'&&S.g.order[S.g.idx]===me.id;
+const ptOf=e=>{const r=CV.getBoundingClientRect();return[Math.min(1,Math.max(0,+((e.clientX-r.left)/r.width).toFixed(3))),Math.min(1,Math.max(0,+((e.clientY-r.top)/r.height).toFixed(3)))]};
+function flush(){clearTimeout(pen.tm);pen.tm=null;if(pen.n>0&&net){net.send({t:'d',k:'s',pts:pen.buf,c:pen.c,w:pen.w});}pen.n=0;pen.buf=pen.last&&pen.down?[pen.last]:[]}
+const flushSoon=()=>{if(!pen.tm)pen.tm=setTimeout(flush,70)};
+CV.addEventListener('pointerdown',e=>{if(!canDraw())return;e.preventDefault();try{CV.setPointerCapture(e.pointerId)}catch(x){}pen.down=true;const p=ptOf(e);pen.buf=[p];pen.last=p;pen.n=1;seg([p],pen.c,pen.w);flushSoon()});
+CV.addEventListener('pointermove',e=>{if(!pen.down)return;const p=ptOf(e);seg([pen.last,p],pen.c,pen.w);pen.buf.push(p);pen.last=p;pen.n++;flushSoon()});
+['pointerup','pointercancel'].forEach(ev=>CV.addEventListener(ev,()=>{if(!pen.down)return;flush();pen.down=false;pen.buf=[]}));
+function setPen(c,w){if(c)pen.c=c;if(w)pen.w=w;render()}
+function wipe(){clearCanvas();net&&net.send({t:'d',k:'c'})}
+
+/* ============ GAMES ============ */
+const G={};
+
+/* ---------- 1. Imposter ---------- */
+const WORDS_IMP=[
+{c:'Khana 🍛',w:['Biryani','Samosa','Pani Puri','Dosa','Jalebi','Pav Bhaji','Paneer','Maggi','Gulab Jamun','Chai','Rajma Chawal','Momos']},
+{c:'Jagah 📍',w:['Goa','Taj Mahal','Bengaluru','Mumbai Local','Red Fort','Manali','Kerala','Gateway of India','Airport','Bank Branch','Hospital','Railway Station']},
+{c:'Janwar 🐯',w:['Sher','Haathi','Mor','Ooont','Bandar','Billi','Kutta','Gaay','Tota','Machhli','Cheetah','Saanp']},
+{c:'Movie 🎬',w:['Sholay','Dangal','3 Idiots','KGF','Baahubali','Lagaan','Jawan','Pathaan','RRR','Dhoom','Don','Hera Pheri']},
+{c:'Khel 🏏',w:['Cricket','Kabaddi','Hockey','Football','Chess','Carrom','Badminton','Kho Kho','Tennis','Ludo','Gilli Danda','Kushti']},
+{c:'Ghar ki cheez 🏠',w:['Pankha','Fridge','Chappal','Chhaata','Tala Chaabi','Cooker','Aaina','Bijli Bill','Remote','Charger','Almirah','Balti']},
+{c:'Bank 🏦',w:['ATM','Passbook','Cheque','Locker','UPI','Home Loan','FD','Debit Card','IFSC','Cash Counter','Demand Draft','KYC']},
+{c:'Peshe 👔',w:['Doctor','Teacher','Police','Pilot','Banker','Driver','Farmer','Chef','Engineer','Lawyer','Tailor','Postman']}];
+G.imp={name:'Imposter',icon:'🕵️',desc:'Ek imposter ko word nahi pata. Clue do, pakdo!',min:3,max:8,
+start(ids){
+  const c=WORDS_IMP[rnd(WORDS_IMP.length)],w=c.w[rnd(c.w.length)],imp=ids[rnd(ids.length)];
+  S.priv={};ids.forEach(id=>S.priv[id]=id===imp?{role:'imp'}:{role:'crew',word:w});
+  HG={imp,word:w};S.g={phase:'clue',cat:c.c,order:shuffle(ids),turn:0,round:1,clues:[],votes:{}};
+},
+act(id,m){
+  const g=S.g,ids=g.ids;
+  if(g.phase==='clue'&&m.a==='clue'&&g.order[g.turn]===id){
+    const t=String(m.text||'').trim().slice(0,24);if(!t)return;
+    g.clues.push({id,t,r:g.round});g.turn++;
+    if(g.turn>=g.order.length){if(g.round<2){g.round++;g.turn=0}else g.phase='vote'}
+  }else if(g.phase==='vote'&&m.a==='vote'&&ids.includes(id)&&ids.includes(m.to)&&m.to!==id){
+    g.votes[id]=m.to;if(Object.keys(g.votes).length>=ids.length)this.tally();
+  }else if(g.phase==='guess'&&m.a==='guess'&&id===HG.imp){
+    const t=String(m.text||'').trim().slice(0,30);if(!t)return;this.finish(norm(t)===norm(HG.word)?'imp':'crew',t);
+  }else if(g.phase==='result'&&m.a==='again'&&id===S.hostId){
+    const ids2=liveIds();if(ids2.length<3)return;S.priv={};this.start(ids2);S.g.ids=ids2;
+  }
+},
+tally(){
+  const g=S.g,t={};Object.values(g.votes).forEach(v=>t[v]=(t[v]||0)+1);g.tally=t;
+  const mx=Math.max(...Object.values(t)),top=Object.keys(t).filter(k=>t[k]===mx);
+  if(top.length===1&&top[0]===HG.imp){g.phase='guess';g.caught=HG.imp}else this.finish('imp','');
+},
+finish(w,guess){
+  const g=S.g;g.phase='result';g.res={winner:w,imp:HG.imp,word:HG.word,guess};
+  g.ids.forEach(i=>{if(w==='crew'&&i!==HG.imp)addScore(i,2);if(w==='imp'&&i===HG.imp)addScore(i,4)});
+},
+view(){
+  const g=S.g,pv=S.priv[me.id]||{};let h='';
+  if(g.phase!=='result')h+=`<div class="secret" onclick="ui.rv=!ui.rv;render()">${ui.rv?(pv.role==='imp'?'🕵️ Tum <b>IMPOSTER</b> ho!<br><small>Category: '+esc(g.cat)+'</small>':'Word: <b>'+esc(pv.word)+'</b><br><small>Category: '+esc(g.cat)+'</small>'):'👆 Tap karke apna role dekho<br><small>(dusre se chhupa ke!)</small>'}</div>`;
+  const clues=g.clues.map(c=>`<span class="chip"><b>${esc(nameOf(c.id))}</b>: ${esc(c.t)}</span>`).join('');
+  if(g.phase==='clue'){
+    const cur=g.order[g.turn];
+    h+=`<div class="card"><b>Clue Round ${g.round}/2</b><div class="muted">Word se related ek chhota clue do. Imposter: andaza lagake bluff karo!</div><div style="margin-top:8px">${clues||'<span class="muted">Abhi koi clue nahi</span>'}</div></div>`;
+    h+=cur===me.id?`<div class="card"><b>Tumhari baari!</b>${inputRow('ci','clue','Apna clue likho','Clue Bhejo')}</div>`:`<div class="wait">⏳ ${esc(nameOf(cur))} ki baari...</div>`;
+  }else if(g.phase==='vote'){
+    h+=`<div class="card"><b>Saare clues</b><div style="margin-top:6px">${clues}</div></div><h3>🗳 Imposter kaun hai?</h3>`;
+    const my=g.votes[me.id];
+    h+=g.ids.filter(i=>i!==me.id).map(i=>`<button class="btn ${my===i?'gold':''}" ${my?'disabled':''} onclick="act({a:'vote',to:'${i}'})">${esc(nameOf(i))}</button>`).join('');
+    h+=`<div class="wait">${Object.keys(g.votes).length}/${g.ids.length} votes aaye</div>`;
+  }else if(g.phase==='guess'){
+    h+=`<div class="card"><b>🎯 Imposter pakda gaya: ${esc(nameOf(g.caught))}</b></div>`;
+    h+=pv.role==='imp'?`<div class="card"><b>Last chance!</b> Sahi word guess karo to tum jeet jaoge.${inputRow('gi','guess','Word kya tha?','Guess')}</div>`:'<div class="wait">Imposter ke paas word guess karne ka last chance hai... ⏳</div>';
+  }else{
+    const r=g.res;
+    h+=`<div class="card"><div class="big">${r.winner==='crew'?'🎉':'😈'}</div><h3 style="text-align:center">${r.winner==='crew'?'Crew jeet gayi!':'Imposter jeet gaya!'}</h3>
+    <div class="row"><span>Imposter</span><b>${esc(nameOf(r.imp))}</b></div><div class="row"><span>Word</span><b>${esc(r.word)}</b></div>
+    ${r.guess?`<div class="row"><span>Imposter ka guess</span><b>${esc(r.guess)}</b></div>`:''}
+    <div class="muted" style="margin-top:8px">Votes: ${g.ids.map(i=>esc(nameOf(i))+' '+((g.tally||{})[i]||0)).join(' · ')}</div></div>`+nextBtn('again','🔁 Agla Round');
+  }
+  return h;
+}};
+
+/* ---------- 2. Draw & Guess ---------- */
+const WORDS_DRW=['Chai','Cricket Bat','Auto Rickshaw','Taj Mahal','Samosa','Patang','Haathi','Cycle','Ghadi','Chhaata','Pankha','Mobile','Ped','Phool','Suraj','Chaand','Ghar','Naav','Pahaad','Saanp','Machhli','Billi','Pizza','Laptop','Rocket','Cake','Chashma','Tala','Seedhi','Gubbara','Mor','Aam','Kela','Tractor','Train','Aeroplane','Diya','Rangoli','Dhol','Thela'];
+const hintOf=(w,rev)=>w.split('').map((c,i)=>c===' '?'/':(rev&&i===0?c.toUpperCase():'_')).join(' ');
+G.drw={name:'Draw & Guess',icon:'🎨',desc:'Ek draw kare, baaki guess karein.',min:2,max:8,
+start(ids){HG={used:[]};S.g={order:shuffle(ids),idx:0};this.turn(0)},
+turn(i){
+  const g=S.g,d=g.order[i];let w;do{w=WORDS_DRW[rnd(WORDS_DRW.length)]}while(HG.used.includes(w));HG.used.push(w);HG.word=w;
+  S.priv={[d]:{word:w}};const now=Date.now();
+  Object.assign(g,{idx:i,phase:'draw',dur:70000,endsAt:now+70000,hint:hintOf(w,0),guessed:{},log:[],hintShown:0,turnKey:i+'-'+now,reveal:null});
+},
+act(id,m){
+  const g=S.g;if(g.phase!=='draw'||m.a!=='guess')return;const d=g.order[g.idx];
+  if(id===d||g.guessed[id]||!g.ids.includes(id))return;const t=String(m.text||'').trim().slice(0,30);if(!t)return;
+  if(norm(t)===norm(HG.word)){
+    const left=Math.max(0,(g.endsAt-Date.now())/1000),pts=5+Math.min(10,Math.round(left/7));
+    g.guessed[id]=pts;addScore(id,pts);addScore(d,3);g.log.push({ok:1,t:nameOf(id)+' ne sahi guess kiya! +'+pts});
+    if(g.order.filter(i=>i!==d).every(i=>g.guessed[i]))this.end();
+  }else{g.log.push({t:nameOf(id)+': '+t})}
+  g.log=g.log.slice(-8);
+},
+end(){const g=S.g;g.phase='rev';g.reveal=HG.word;g.endsAt=Date.now()+5000;S.priv={}},
+tick(){
+  const g=S.g,now=Date.now();
+  if(g.phase==='draw'){
+    if(!g.hintShown&&now>g.endsAt-g.dur/2){g.hintShown=1;g.hint=hintOf(HG.word,1);return true}
+    if(now>=g.endsAt){this.end();return true}
+  }else if(g.phase==='rev'&&now>=g.endsAt){
+    if(g.idx+1>=g.order.length){g.phase='done'}else this.turn(g.idx+1);return true;
+  }
+  return false;
+},
+view(){
+  const g=S.g,d=g.order[g.idx],amD=d===me.id;let h='';
+  if(g.phase==='done')return `<div class="card"><div class="big">🎉</div><h3 style="text-align:center">Game khatam!</h3></div><div id="cvhost"></div>`+nextBtn('again','🔁 Dobara');
+  h+=`<div class="card">${g.phase==='draw'?timer(g.endsAt):''}<b>Round ${g.idx+1}/${g.order.length}</b> · 🖌 ${esc(nameOf(d))}`;
+  if(g.phase==='rev')h+=`<div class="hint">Word: ${esc(g.reveal)}</div>`;
+  else h+=amD?`<div class="hint">Draw karo: <b>${esc(S.priv[me.id].word)}</b></div>`:`<div class="hint">${esc(g.hint)}</div>`;
+  h+=`</div><div id="cvhost"></div>`;
+  if(amD&&g.phase==='draw'){
+    h+='<div class="card">'+['#111111','#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#ffffff'].map(c=>`<span class="dot ${pen.c===c?'on':''}" style="background:${c}" onclick="setPen('${c}')"></span>`).join('')+'<br>'+[3,6,14].map(w=>`<button class="btn sm ${pen.w===w?'on':''}" onclick="setPen(0,${w})">${w===3?'Patla':w===6?'Medium':'Mota'}</button>`).join('')+'<button class="btn sm red" onclick="wipe()">🗑 Clear</button></div>';
+  }else if(g.phase==='draw'){
+    h+=g.guessed[me.id]?'<div class="wait good">✔ Tumne sahi guess kiya!</div>':`<div class="card">${inputRow('gi','guess','Guess likho...','Guess')}</div>`;
+  }
+  h+=`<div class="log">${g.log.map(l=>`<div class="${l.ok?'good':''}">${esc(l.t)}</div>`).reverse().join('')}</div>`;
+  return h;
+}};
+const _drwAct=G.drw.act;G.drw.act=function(id,m){if(m.a==='again'&&id===S.hostId&&S.g.phase==='done'){const ids=liveIds();S.priv={};this.start(ids);S.g.ids=ids;return}return _drwAct.call(this,id,m)};
+
+/* ---------- 3. Bluff (cards) ---------- */
+const RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SU=['♠','♥','♦','♣'];
+const cardHtml=(c,extra='',click='')=>`<div class="pc ${(c/13|0)===1||(c/13|0)===2?'red':''} ${extra}" ${click?`onclick="${click}"`:''}>${RK[c%13]}<small>${SU[c/13|0]}</small></div>`;
+G.blf={name:'Bluff',icon:'🃏',desc:'Jhooth bolo, cards chhupao. Pakde gaye to pile uthao!',min:3,max:6,
+start(ids){
+  const d=shuffle([...Array(52).keys()]),hands={};ids.forEach(i=>hands[i]=[]);d.forEach((c,i)=>hands[ids[i%ids.length]].push(c));
+  S.priv={};ids.forEach(i=>S.priv[i]={hand:hands[i].sort((a,b)=>a%13-b%13||a-b)});
+  HG={pile:[],last:null};
+  S.g={phase:'play',order:shuffle(ids),turn:0,rank:0,counts:Object.fromEntries(ids.map(i=>[i,hands[i].length])),pile:0,last:null,rev:null};
+},
+act(id,m){
+  const g=S.g;
+  if(g.phase==='done'){if(m.a==='again'&&id===S.hostId){const ids=liveIds();if(ids.length>=3&&ids.length<=6){S.priv={};this.start(ids);S.g.ids=ids}}return}
+  if(g.order[g.turn]!==id)return;
+  if(m.a==='play'){
+    const cs=(m.cards||[]).map(Number),hand=S.priv[id].hand;
+    if(!cs.length||cs.length>4||new Set(cs).size!==cs.length||!cs.every(c=>hand.includes(c)))return;
+    if(g.last&&g.counts[g.last.id]===0){this.win(g.last.id);return}
+    S.priv[id].hand=hand.filter(c=>!cs.includes(c));g.counts[id]=S.priv[id].hand.length;
+    HG.pile.push(...cs);HG.last={id,cards:cs};g.pile=HG.pile.length;g.last={id,n:cs.length,rank:g.rank};g.rev=null;
+    g.rank=(g.rank+1)%13;g.turn=(g.turn+1)%g.order.length;
+  }else if(m.a==='call'&&g.last){
+    const L=g.last,ok=HG.last.cards.every(c=>c%13===L.rank),loser=ok?id:L.id;
+    S.priv[loser].hand=[...S.priv[loser].hand,...HG.pile].sort((a,b)=>a%13-b%13||a-b);g.counts[loser]=S.priv[loser].hand.length;
+    g.rev={cards:HG.last.cards,rank:L.rank,liar:L.id,caller:id,ok,loser};HG.pile=[];HG.last=null;g.pile=0;g.last=null;
+    const w=g.order.find(i=>g.counts[i]===0);if(w)this.win(w);
+  }
+},
+win(id){const g=S.g;g.phase='done';g.winner=id;addScore(id,5)},
+view(){
+  const g=S.g,my=(S.priv[me.id]||{}).hand||[],cur=g.order[g.turn],mine=cur===me.id;ui.sel=(ui.sel||[]).filter(c=>my.includes(c));let h='';
+  if(g.phase==='done')h+=`<div class="card"><div class="big">🏆</div><h3 style="text-align:center">${esc(nameOf(g.winner))} jeet gaya!</h3></div>`+nextBtn('again','🔁 Dobara');
+  h+=`<div class="card"><div class="row"><span>Pile me cards</span><b>${g.pile}</b></div>`+g.order.map(i=>`<div class="row"><span>${i===cur&&g.phase==='play'?'👉 ':''}${esc(nameOf(i))}</span><b>${g.counts[i]} cards</b></div>`).join('')+'</div>';
+  if(g.last)h+=`<div class="card"><b>${esc(nameOf(g.last.id))}</b> ne <b>${g.last.n}</b> card daale, bola: <b>${RK[g.last.rank]}</b></div>`;
+  if(g.rev){const r=g.rev;h+=`<div class="card"><b>${esc(nameOf(r.caller))}</b> ne Bluff bola! ${esc(nameOf(r.liar))} ke cards:<div class="hand">${r.cards.map(c=>cardHtml(c,'mini')).join('')}</div><b class="${r.ok?'good':'bad'}">${r.ok?'Sach tha!':'Jhooth pakda gaya!'}</b> ${esc(nameOf(r.loser))} ne pile utha li.</div>`}
+  if(g.phase==='play'){
+    h+=mine?`<div class="card"><b>Tumhari baari</b> — claim karo: <b style="font-size:22px;color:#f5c542">${RK[g.rank]}</b>${g.last?`<button class="btn red" onclick="act({a:'call'})">🤥 Bluff!</button>`:''}</div>`:`<div class="wait">⏳ ${esc(nameOf(cur))} ki baari (${RK[g.rank]} claim hoga)</div>`;
+  }
+  h+=`<div class="hand">${my.map(c=>cardHtml(c,ui.sel.includes(c)?'sel':'',`toggleSel(${c})`)).join('')}</div>`;
+  if(mine&&g.phase==='play')h+=`<button class="btn gold" ${ui.sel.length?'':'disabled'} onclick="playSel()">${ui.sel.length} card ko "${RK[g.rank]}" bolke daalo</button>`;
+  return h;
+}};
+function toggleSel(c){ui.sel=ui.sel||[];const i=ui.sel.indexOf(c);if(i>=0)ui.sel.splice(i,1);else if(ui.sel.length<4)ui.sel.push(c);render()}
+function playSel(){const c=ui.sel.slice();ui.sel=[];act({a:'play',cards:c})}
+
+/* ---------- 4. Quiz Buzzer ---------- */
+const QB=[
+['Reserve Bank of India ka headquarters kahan hai?','Mumbai',['Delhi','Kolkata','Chennai']],
+['IFSC code me kitne characters hote hain?','11',['9','10','12']],
+['UPI kisne develop kiya?','NPCI',['RBI','SEBI','IRDAI']],
+['RBI ki sthapna kis saal hui?','1935',['1947','1949','1969']],
+['CRR ka full form?','Cash Reserve Ratio',['Credit Reserve Rate','Cash Recovery Ratio','Capital Reserve Ratio']],
+['Aadhaar number me kitne digits hote hain?','12',['10','11','16']],
+['PAN me kitne characters hote hain?','10',['8','12','14']],
+['NEFT ka full form?','National Electronic Funds Transfer',['National Easy Fund Transaction','New Electronic Fund Transfer','National Electronic Fixed Transfer']],
+['Repo rate wo rate hai jis par?','RBI banks ko short-term loan deta hai',['Banks customers ko loan dete hain','Banks RBI ko loan dete hain','Govt bonds par byaj milta hai']],
+['Banking Regulation Act kis saal bana?','1949',['1935','1956','1969']],
+['Kaun sa ek negotiable instrument hai?','Cheque',['Passbook','Pay-in slip','ATM receipt']],
+['KYC ka full form?','Know Your Customer',['Keep Your Cash','Know Your Credit','Key Your Card']],
+['CIBIL score ki range kya hai?','300-900',['100-500','0-100','500-1000']],
+['Bharat me bade banks ka pehla rashtriyakaran kis saal hua?','1969',['1947','1980','1991']],
+['Canara Bank ke sansthapak kaun the?','Ammembal Subba Rao Pai',['G. D. Birla','Sir M. Visvesvaraya','Dadabhai Naoroji']],
+['Canara Bank ka headquarters kahan hai?','Bengaluru',['Mangaluru','Chennai','Hyderabad']],
+['SWIFT kis kaam aata hai?','Banks ke beech international messaging',['Cheque clearing','Aadhaar verification','Share trading']],
+['Bharat ki rajdhani?','New Delhi',['Mumbai','Kolkata','Jaipur']],
+['Sabse bada grah kaun sa hai?','Jupiter',['Saturn','Earth','Neptune']],
+['Gold ka chemical symbol?','Au',['Ag','Gd','Go']],
+['Arthashastra kisne likha?','Chanakya (Kautilya)',['Kalidas','Tulsidas','Valmiki']],
+['Sabse bada mahasagar?','Pacific',['Atlantic','Indian','Arctic']],
+['2 ki power 10 kitna hota hai?','1024',['512','2048','1000']],
+['Taj Mahal kis shehar me hai?','Agra',['Delhi','Jaipur','Lucknow']],
+['2011 Cricket World Cup kisne jeeta?','India',['Sri Lanka','Australia','Pakistan']],
+['Sabse tez dauda wala sthal jaanwar?','Cheetah',['Sher','Ghoda','Hiran']],
+['Bharat ka rashtriya pashu?','Bagh (Tiger)',['Sher','Haathi','Mor']],
+['Ganga nadi ka udgam kahan se hai?','Gangotri (Gaumukh)',['Amarkantak','Nashik','Yamunotri']],
+['Lal grah kaun sa kehlata hai?','Mars',['Venus','Mercury','Jupiter']],
+['Missile Man of India kaun hain?','A.P.J. Abdul Kalam',['C.V. Raman','Homi Bhabha','Vikram Sarabhai']],
+['144 ka square root?','12',['14','11','13']],
+['Karnataka ki rajdhani?','Bengaluru',['Mysuru','Hubballi','Mangaluru']],
+['Sabse kathor prakritik padarth?','Heera (Diamond)',['Sona','Lohe','Quartz']],
+['Bharat me kitne rajya hain (2024 tak)?','28',['26','29','30']],
+['Sholay ke director kaun the?','Ramesh Sippy',['Yash Chopra','Raj Kapoor','Manmohan Desai']],
+['HTML ka full form?','HyperText Markup Language',['High Tech Modern Language','HyperTransfer Markup Logic','Home Tool Markup Language']],
+['Paudhe photosynthesis me kaun si gas lete hain?','Carbon dioxide',['Oxygen','Nitrogen','Hydrogen']],
+['Japan ki currency?','Yen',['Won','Yuan','Ringgit']],
+['Gateway of India kis shehar me hai?','Mumbai',['Goa','Kolkata','Chennai']]];
+G.qz={name:'Quiz Buzzer',icon:'🔔',desc:'Pehle buzz karo, phir jawab do. Galat = -5!',min:2,max:8,
+start(ids){
+  HG.qs=shuffle(QB).slice(0,10).map(q=>{const o=shuffle([q[1],...q[2]]);return{t:q[0],o,a:o.indexOf(q[1])}});
+  S.g={total:10};this.load(0);
+},
+load(i){const g=S.g;Object.assign(g,{phase:'q',qi:i,q:{t:HG.qs[i].t,o:HG.qs[i].o},stage:'wait',buzzed:null,tried:[],endsAt:Date.now()+15000,rev:null})},
+reveal(winner){const g=S.g;g.stage='rev';g.rev={a:HG.qs[g.qi].a,winner:winner||null};g.endsAt=Date.now()+4500},
+act(id,m){
+  const g=S.g;
+  if(g.phase==='done'){if(m.a==='again'&&id===S.hostId){const ids=liveIds();S.priv={};this.start(ids);S.g.ids=ids}return}
+  if(m.a==='buzz'&&g.stage==='wait'&&g.ids.includes(id)&&!g.tried.includes(id)){g.buzzed=id;g.stage='ans';g.endsAt=Date.now()+8000}
+  else if(m.a==='ans'&&g.stage==='ans'&&id===g.buzzed)this.answer(+m.i);
+},
+answer(i){
+  const g=S.g,id=g.buzzed;
+  if(i===HG.qs[g.qi].a){addScore(id,10);this.reveal(id)}
+  else{addScore(id,-5);g.tried.push(id);g.buzzed=null;if(g.tried.length>=g.ids.length)this.reveal(null);else{g.stage='wait';g.endsAt=Date.now()+10000}}
+},
+tick(){
+  const g=S.g,now=Date.now();if(g.phase!=='q'||now<g.endsAt)return false;
+  if(g.stage==='wait')this.reveal(null);
+  else if(g.stage==='ans')this.answer(-1);
+  else if(g.stage==='rev'){if(g.qi+1>=g.total)g.phase='done';else this.load(g.qi+1)}
+  return true;
+},
+view(){
+  const g=S.g;if(g.phase==='done')return `<div class="card"><div class="big">🏁</div><h3 style="text-align:center">Quiz khatam!</h3></div>`+nextBtn('again','🔁 Dobara');
+  const canBuzz=g.stage==='wait'&&!g.tried.includes(me.id),mineAns=g.stage==='ans'&&g.buzzed===me.id;
+  let h=`<div class="card">${g.stage!=='rev'?timer(g.endsAt):''}<b>Q ${g.qi+1}/${g.total}</b><h3>${esc(g.q.t)}</h3>`;
+  h+=g.q.o.map((o,i)=>`<button class="opt ${g.rev?(i===g.rev.a?'ok':''):''}" ${mineAns?`onclick="act({a:'ans',i:${i}})"`:'disabled'}>${esc(o)}</button>`).join('');
+  h+='</div>';
+  if(g.stage==='wait')h+=`<button class="buzz" ${canBuzz?'':'disabled'} onclick="act({a:'buzz'})">BUZZ!</button><div class="wait">${g.tried.includes(me.id)?'Tumne try kar liya, dusron ka wait karo':'Jaldi buzz karo!'}</div>`;
+  else if(g.stage==='ans')h+=`<div class="wait">${mineAns?'<b class="good">Tumhari baari! Jawab chuno</b>':'🔔 '+esc(nameOf(g.buzzed))+' jawab de raha hai...'}</div>`;
+  else h+=`<div class="wait"><b>${g.rev.winner?esc(nameOf(g.rev.winner))+' sahi! +10':'Kisi ne sahi nahi bataya'}</b></div>`;
+  return h;
+}};
+
+/* ---------- 5. Tambola ---------- */
+function genTicket(){
+  for(;;){
+    const m=[0,1,2].map(()=>Array(9).fill(0)),cc=Array(9).fill(0),rc=[0,0,0];
+    for(let c=0;c<9;c++){const r=rnd(3);m[r][c]=1;cc[c]++;rc[r]++}
+    if(rc.some(x=>x>5))continue;let ok=true;
+    for(let r=0;r<3&&ok;r++)while(rc[r]<5){
+      const cand=[];for(let c=0;c<9;c++)if(!m[r][c]&&cc[c]<3)cand.push(c);
+      if(!cand.length){ok=false;break}const c=cand[rnd(cand.length)];m[r][c]=1;cc[c]++;rc[r]++;
+    }
+    if(!ok)continue;
+    for(let c=0;c<9;c++){const lo=c===0?1:c*10,hi=c===8?90:c*10+9;
+      const pool=shuffle(Array.from({length:hi-lo+1},(_,i)=>lo+i)).slice(0,cc[c]).sort((a,b)=>a-b);let k=0;
+      for(let r=0;r<3;r++)if(m[r][c])m[r][c]=pool[k++]}
+    return m;
+  }
+}
+const PRIZES={e5:['Early Five',2],r1:['Top Line',3],r2:['Middle Line',3],r3:['Bottom Line',3],fh:['Full House',5]};
+G.tmb={name:'Tambola',icon:'🎱',desc:'Number call hote hain, ticket bharo, claim karo!',min:2,max:8,
+start(ids){
+  HG={pool:shuffle(Array.from({length:90},(_,i)=>i+1))};S.priv={};ids.forEach(i=>S.priv[i]={t:genTicket()});
+  S.g={phase:'play',called:[],last:null,auto:true,nextAt:Date.now()+3000,won:{},log:[]};
+},
+callNext(){const g=S.g;if(!HG.pool.length){g.phase='done';return}const n=HG.pool.pop();g.called.push(n);g.last=n;g.nextAt=Date.now()+5000},
+tick(){const g=S.g;if(g.phase==='play'&&g.auto&&Date.now()>=g.nextAt){this.callNext();return true}return false},
+act(id,m){
+  const g=S.g;
+  if(g.phase==='done'){if(m.a==='again'&&id===S.hostId){const ids=liveIds();this.start(ids);S.g.ids=ids}return}
+  if(m.a==='next'&&id===S.hostId&&!g.auto)this.callNext();
+  else if(m.a==='auto'&&id===S.hostId){g.auto=!g.auto;g.nextAt=Date.now()+2000}
+  else if(m.a==='claim'&&PRIZES[m.p]&&!g.won[m.p]&&S.priv[id]){
+    const t=S.priv[id].t,cs=new Set(g.called),has=n=>n&&cs.has(n);let ok=false;
+    if(m.p==='e5')ok=t.flat().filter(has).length>=5;
+    else if(m.p==='fh')ok=t.flat().filter(n=>n).every(has);
+    else{const r=+m.p[1]-1;ok=t[r].filter(n=>n).every(has)}
+    if(ok){g.won[m.p]=id;addScore(id,PRIZES[m.p][1]);g.log.push({ok:1,t:nameOf(id)+' ne '+PRIZES[m.p][0]+' jeeta! +'+PRIZES[m.p][1]});if(m.p==='fh')g.phase='done'}
+    else{addScore(id,-2);g.log.push({t:nameOf(id)+' ka '+PRIZES[m.p][0]+' claim galat tha! -2'})}
+    g.log=g.log.slice(-6);
+  }
+},
+view(){
+  const g=S.g,cs=new Set(g.called),t=S.priv[me.id].t;let h='';
+  h+=`<div class="card"><div class="muted">Last number${g.phase==='play'&&g.auto?' (har 5 sec)':''}</div><div class="big">${g.last||'--'}</div>`;
+  if(isHost&&g.phase==='play')h+=`<button class="btn sm" onclick="act({a:'auto'})">${g.auto?'⏸ Pause':'▶ Auto chalu'}</button>${g.auto?'':'<button class="btn sm gold" onclick="act({a:\'next\'})">Agla number</button>'}`;
+  h+=`</div><table class="tk">${t.map(r=>'<tr>'+r.map(n=>`<td class="${n?(cs.has(n)?'c':'n'):'e'}">${n||''}</td>`).join('')+'</tr>').join('')}</table>`;
+  if(g.phase==='play')h+=`<div>${Object.entries(PRIZES).map(([k,[n,p]])=>g.won[k]?`<button class="btn sm" disabled>${n}: ${esc(nameOf(g.won[k]))}</button>`:`<button class="btn sm gold" onclick="act({a:'claim',p:'${k}'})">${n} (+${p})</button>`).join('')}</div>`;
+  else h+='<div class="card"><b>Game khatam!</b></div>'+nextBtn('again','🔁 Naya Game');
+  h+=`<div class="log">${g.log.map(l=>`<div class="${l.ok?'good':'bad'}">${esc(l.t)}</div>`).reverse().join('')}</div>`;
+  h+=`<div class="nb">${Array.from({length:90},(_,i)=>`<span class="${cs.has(i+1)?'c':''}">${i+1}</span>`).join('')}</div>`;
+  return h;
+}};
+
+/* ---------- 6. Word Chain ---------- */
+G.wc={name:'Shabd Chain',icon:'🔗',desc:'Pichle word ke last letter se naya word. Time khatam = life gayi!',min:2,max:8,
+start(ids){
+  const L='ABCDEFGHIKLMNOPRSTW';S.g={phase:'play',alive:shuffle(ids),turn:0,words:[],lives:Object.fromEntries(ids.map(i=>[i,3])),need:L[rnd(L.length)].toLowerCase(),err:null,endsAt:Date.now()+15000};
+},
+dur(){return Math.max(7,15-Math.floor(S.g.words.length/6))*1000},
+act(id,m){
+  const g=S.g;
+  if(g.phase==='done'){if(m.a==='again'&&id===S.hostId){const ids=liveIds();this.start(ids);S.g.ids=ids}return}
+  if(m.a!=='word'||g.alive[g.turn]!==id)return;
+  const w=String(m.text||'').trim().toLowerCase();
+  const bad=!/^[a-z]+$/.test(w)?'Sirf English letters, bina space':w.length<3?'Kam se kam 3 letters':w[0]!==g.need?'Word "'+g.need.toUpperCase()+'" se shuru hona chahiye':g.words.some(x=>x.w===w)?'Ye word ho chuka hai':'';
+  if(bad){g.err={id,t:bad};return}
+  g.words.push({id,w});g.need=w[w.length-1];g.err=null;g.turn=(g.turn+1)%g.alive.length;g.endsAt=Date.now()+this.dur();
+},
+tick(){
+  const g=S.g;if(g.phase!=='play'||Date.now()<g.endsAt)return false;
+  const id=g.alive[g.turn];g.lives[id]--;g.err={id:null,t:nameOf(id)+' ka time khatam! ❤ -1'};
+  if(g.lives[id]<=0){g.alive.splice(g.turn,1);g.err.t=nameOf(id)+' out! 💀';
+    if(g.alive.length<=1){g.phase='done';g.winner=g.alive[0];addScore(g.winner,5);return true}
+    g.turn%=g.alive.length}
+  else g.turn=(g.turn+1)%g.alive.length;
+  g.endsAt=Date.now()+this.dur();return true;
+},
+view(){
+  const g=S.g;let h='';
+  if(g.phase==='done')h+=`<div class="card"><div class="big">🏆</div><h3 style="text-align:center">${esc(nameOf(g.winner))} jeet gaya!</h3></div>`+nextBtn('again','🔁 Dobara');
+  else{
+    const cur=g.alive[g.turn],last=g.words.length?g.words[g.words.length-1].w:'';
+    h+=`<div class="card">${timer(g.endsAt)}<div class="muted">Word is letter se shuru karo</div><div class="big">${g.need.toUpperCase()}</div>${last?`<div class="muted" style="text-align:center">Pichla word: <b>${esc(last)}</b></div>`:''}</div>`;
+    h+=cur===me.id?`<div class="card"><b>Tumhari baari!</b>${inputRow('wi','word','word likho','Bhejo')}</div>`:`<div class="wait">⏳ ${esc(nameOf(cur))} ki baari...</div>`;
+    if(g.err&&(g.err.id===null||g.err.id===me.id))h+=`<div class="wait bad">${esc(g.err.t)}</div>`;
+  }
+  h+=`<div class="card">${g.ids.map(i=>`<div class="row"><span>${g.alive.includes(i)?'':'💀 '}${esc(nameOf(i))}</span><span class="heart">${'❤'.repeat(Math.max(0,g.lives[i]))}</span></div>`).join('')}</div>`;
+  h+=`<div class="log">${g.words.slice(-10).map(x=>`<div>${esc(nameOf(x.id))}: <b>${esc(x.w)}</b></div>`).reverse().join('')}</div>`;
+  return h;
+}};
+
+/* ============ boot ============ */
+render();
+if(sessionStorage.room&&me.name)joinRoom(true);
+</script>
+</body>
+</html>
