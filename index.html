@@ -176,12 +176,14 @@ table.tk{border-collapse:separate;border-spacing:3px;width:100%;margin:8px 0}
 .fcard .fr{transform:rotateY(180deg)}.fcard .fr .pc{width:100%;height:100%;animation:none;box-shadow:none}
 @keyframes flipc{from{transform:translateY(-50px) rotateY(0)}to{transform:rotateY(180deg)}}
 .verdict{animation:pop .5s both;animation-delay:1.2s;font-weight:800;font-size:18px}
-.fan{display:flex;justify-content:center;flex-wrap:wrap;padding:34px 10px 12px}
-.fan .pc{margin-left:-18px;transform:rotate(var(--r,0deg)) translateY(var(--y,0px));transform-origin:50% 120%}
+.fan{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:36px 14px 14px;scrollbar-width:thin}
+.fan .pc{flex:0 0 auto;width:54px;height:78px;margin-left:-24px;align-items:flex-start;justify-content:flex-start;padding:5px 0 0 6px;line-height:1.05;font-size:19px;transform:none;box-shadow:-3px 2px 6px #0004}
+.fan .pc small{font-size:17px}
+.fan .pc.joker small{font-size:8px}
 .fan .pc:first-child{margin-left:0}
-.fan .pc.sel{transform:rotate(var(--r,0deg)) translateY(calc(var(--y,0px) - 30px)) scale(1.1)}
-.fan.dense{justify-content:flex-start;padding:30px 8px 10px 26px}
-.fan.dense .pc{width:42px;height:58px;font-size:15px;margin:0 0 -10px -22px}
+.fan .pc.sel{transform:translateY(-28px);z-index:5}
+.fan.dense .pc{width:50px;height:74px;margin-left:-26px}
+.fan.dense .pc:first-child{margin-left:0}
 .fan .pc.dim{opacity:.55}
 .pc{animation:deal .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes deal{from{opacity:0;transform:perspective(500px) translateY(-46px) rotateX(75deg) rotateZ(-16deg) scale(.7)}}
